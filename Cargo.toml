@@ -1,0 +1,52 @@
+[package]
+name    = "resource-loader"
+version = "0.1.0"
+edition = "2024"
+# 利用者がビルドできる最小のRustの版（MSRV）。依存するGoogle Cloudのクレート（google-cloud-storageなど）が必要とする版である。
+# 開発とCIで使う版は、rust-toolchain.tomlで固定する。CIのmsrvジョブが、この版でライブラリーをビルドできることを確認する。
+rust-version = "1.91"
+description  = "Load files and secrets from the locations parsed by resource-locator (gs://, local://, sm:// and env://)"
+readme       = "README.md"
+repository   = "https://github.com/kuroyasu67/resource-loader"
+license      = "MIT OR Apache-2.0"
+keywords     = ["gcp", "cloud-storage", "secret-manager", "config", "secret"]
+categories   = ["config"]
+# crates.ioには公開せず、利用者はGitのリポジトリから取り込むため、誤って公開しないようにする。
+publish = false
+
+[features]
+# resource-locatorの`serde`フィーチャーを有効にし、`FileLocation`と`SecretLocation`に`serde::Deserialize`を実装する
+serde = ["resource-locator/serde"]
+
+[dependencies]
+google-cloud-secretmanager-v1 = "2"
+# 1.6.0以前は、他のGoogle Cloudのクレート（google-cloud-gax-internal）の現在の版と組み合わせるとビルドできないため、1.7とする。
+google-cloud-storage = "1.7"
+# 自分で管理するクレートであり、crates.ioに公開していないため、Gitのリポジトリから取得する。
+# 検査していないコミットを取り込まないように、ブランチではなくコミットのハッシュで指定する。
+resource-locator = { git = "https://github.com/kuroyasu67/resource-locator", rev = "dbeaf967639735b303d35ccc2ef5fb04ddd996e3" }
+secrecy          = "0.10"
+thiserror        = "2"
+# ローカルファイルを非同期に読み込むため、fsのみを有効にする。
+tokio = { version = "1", features = ["fs"] }
+
+[dev-dependencies]
+tempfile = "3"
+# テストとドキュメントテストで、#[tokio::test]と#[tokio::main]を使うため、rtとmacrosを追加する。
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[lints.rust]
+missing_docs          = "warn"
+unsafe_code           = "forbid"
+unreachable_pub       = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+all      = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# 日本語のドキュメントでは、英字と日本語が連続する語を識別子と誤認するため無効にする
+doc_markdown  = "allow"
+dbg_macro     = "warn"
+todo          = "warn"
+unimplemented = "warn"
+unwrap_used   = "warn"
