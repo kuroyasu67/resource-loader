@@ -1,6 +1,6 @@
 [package]
 name    = "resource-loader"
-version = "0.1.0"
+version = "0.0.0"
 edition = "2024"
 # 利用者がビルドできる最小のRustの版（MSRV）。依存するGoogle Cloudのクレート（google-cloud-storageなど）が必要とする版である。
 # 開発とCIで使う版は、rust-toolchain.tomlで固定する。CIのmsrvジョブが、この版でライブラリーをビルドできることを確認する。
