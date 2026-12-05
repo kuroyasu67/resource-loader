@@ -3,7 +3,7 @@ name    = "resource-loader"
 version = "0.0.0"
 edition = "2024"
 # 利用者がビルドできる最小のRustの版（MSRV）。依存するGoogle Cloudのクレート（google-cloud-storageなど）が必要とする版である。
-# 開発とCIで使う版は、rust-toolchain.tomlで固定する。CIのmsrvジョブが、この版でライブラリーをビルドできることを確認する。
+# 開発とCIで使う版は、rust-toolchain.tomlで固定する。CIのmsrvジョブが、この版でライブラリをビルドできることを確認する。
 rust-version = "1.91"
 description  = "Load files and secrets from the locations parsed by resource-locator (gs://, local://, sm:// and env://)"
 readme       = "README.md"
