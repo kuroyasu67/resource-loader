@@ -15,20 +15,23 @@ pub type Result<T, E = Error> = std::result::Result<T, E>;
 /// エラー型
 ///
 /// どのバリアントも、原因を特定できるように、読み込もうとしたロケーションを正規化した文字列を`location`に保持する。
-/// 原因となったエラーは、[`std::error::Error::source`]で取得できる。
+/// 原因となったエラーがある場合は、[`std::error::Error::source`]で取得できる。
 ///
 /// ```
 /// use resource_loader::{Error, resource_locator::SecretLocation};
 ///
 /// # #[tokio::main(flavor = "current_thread")]
-/// # async fn main() {
-/// let location: SecretLocation = "sm://db-password/3".parse().unwrap();
-/// let err = resource_loader::load_secret(&location).await.unwrap_err();
+/// # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+/// let location: SecretLocation = "sm://db-password/3".parse()?;
+/// let Err(err) = resource_loader::load_secret(&location).await else {
+///     unreachable!()
+/// };
 /// assert!(matches!(err, Error::MissingProject { .. }));
 /// assert_eq!(
 ///     err.to_string(),
 ///     "secret manager location `sm://db-password/3` has no project (expected `sm://<project>/<secret>/<version>`)",
 /// );
+/// # Ok(())
 /// # }
 /// ```
 #[derive(Debug, thiserror::Error)]

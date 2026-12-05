@@ -44,7 +44,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
 
 ## 読み込む場所
 
-### ファイル(`load_file`)
+### ファイル（`load_file`）
 
 | ロケーション | 読み込む場所 |
 | --- | --- |
@@ -53,7 +53,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
 
 内容は、UTF-8の文字列として返します。
 
-### シークレット(`load_secret`)
+### シークレット（`load_secret`）
 
 | ロケーション | 読み込む場所 |
 | --- | --- |
@@ -74,7 +74,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
 ## エラー
 
 読み込みに失敗すると`resource_loader::Error`を返します。原因ごとにバリアントが分かれており、どのバリアントも、読み込もうとしたロケーションを正規化した文字列を`location`に保持します。
-原因となったエラーは、`std::error::Error::source`で取得できます。
+原因となったエラーがある場合は、`std::error::Error::source`で取得できます。
 
 | バリアント | 原因 |
 | --- | --- |
@@ -89,7 +89,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
 | `NotUtf8` | 読み込んだ内容がUTF-8ではない |
 
 Google Cloudのクライアントのエラーは、依存クレートの型を公開しないように、`BoxError`（`Box<dyn std::error::Error + Send + Sync>`）に変換して保持します。
-`Error`には`#[non_exhaustive]`が付いているため、`match`するときはワイルドカード(`_`)の腕が必要です。
+`Error`には`#[non_exhaustive]`が付いているため、`match`するときはワイルドカード（`_`）の腕が必要です。
 
 ## 動作環境
 
@@ -97,7 +97,7 @@ Rust 1.91以降（`Cargo.toml`の`rust-version`）
 
 ## 開発
 
-ブランチとリリース、Rustの版、リンター、Gitのフック、テスト、CI、依存関係の自動更新およびクレートの版の指定の方針は、[開発ツール](docs/development-tools.md)に記述しています。
+ブランチとリリース、Rustの版、リンター、Gitフック、テスト、CI、依存関係の自動更新およびクレートの版の指定の方針は、[開発ツール](docs/development-tools.md)に記述しています。
 
 ## 依存関係の更新
 
@@ -111,7 +111,7 @@ Rust 1.91以降（`Cargo.toml`の`rust-version`）
 | `cargo` | `Cargo.toml`と`Cargo.lock`の依存クレート。間接的な依存も更新する |
 | `github-actions` | `.github/workflows/`で使うAction |
 | `rust-toolchain` | `rust-toolchain.toml`のRustの版。`Cargo.toml`の`rust-version`（MSRV）は更新しない |
-| `pre-commit` | `.pre-commit-config.yaml`のGitのフックの版 |
+| `pre-commit` | `.pre-commit-config.yaml`のGitフックの版 |
 
 Dependabotは、`cargo`と`rust-toolchain`では日本時間の毎週月曜日0時に、`github-actions`と`pre-commit`では日本時間の毎月1日0時に新しいバージョンを確認し、更新があればPRを作成します。
 `github-actions`と`pre-commit`は、本番環境に配置されず、更新をCIの実行そのもので検査するため、月1回の確認としています。
@@ -123,9 +123,9 @@ PRは次の単位でまとめて作成されます。
 | 種類 | PRの単位 |
 | --- | --- |
 | クレートのminorおよびpatch更新 | 1つのPRにまとめる |
-| クレートのmajor更新(0.x系では`0.28`から`0.29`のような更新を含む) | 1つのPRにまとめる |
-| Actionの更新(major更新を含む) | 1つのPRにまとめる |
-| Gitのフックの更新(major更新を含む) | 1つのPRにまとめる |
+| クレートのmajor更新（0.x系では`0.28`から`0.29`のような更新を含む） | 1つのPRにまとめる |
+| Actionの更新（major更新を含む） | 1つのPRにまとめる |
+| Gitフックの更新（major更新を含む） | 1つのPRにまとめる |
 | セキュリティ更新 | `cargo`、`github-actions`および`pre-commit`のそれぞれで1つのPRにまとめる |
 
 Dependabotは、0.x系のクレートの`0.28`から`0.29`のような更新をmajor更新として扱います。
@@ -143,7 +143,7 @@ Dependabotは、0.x系のクレートの`0.28`から`0.29`のような更新をm
 Dependabotが作成したPRには、次の手順で対応します。
 
 1. CIのジョブがすべて成功していることを確認します。
-2. PRの説明にあるリリースノートや変更履歴で、互換性のない変更(Breaking、Changedなど)がないかを確認します。
+2. PRの説明にあるリリースノートや変更履歴で、互換性のない変更（Breaking、Changedなど）がないかを確認します。
 3. 互換性のない変更がある場合は、このリポジトリで使っている機能に影響するかを確認します。`dev-dependencies`のクレートは、このクレートの利用者には影響しません。
 4. 問題がなければマージします。
 5. マージ後、ローカルの`main`を最新にします。
