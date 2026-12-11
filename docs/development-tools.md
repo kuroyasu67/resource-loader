@@ -104,10 +104,6 @@ Gitフックは、[`prek`](https://github.com/j178/prek)で管理する。
 | プッシュ時 | `cargo nextest run --all-features` | 単体テストを実行する |
 
 - 使用されていない依存クレートの検出（`cargo machete`）は、フックに加えず、CIの`machete`ジョブで実行する。
-- 本リポジトリには、統合テストがない。
-  Cloud StorageとSecret Managerから読み込む動作は、単体テストでは確認できない。
-  Google Cloudに接続する動作を変更した場合は、利用するプログラム（例: `box-admin-batch`）で、実際のリソースを読み込んで確かめる。
-  統合テストを追加した場合は、作業ブランチをリモートにプッシュする前に、必ず実行する。
 
 ### 開発者が導入するツール
 
