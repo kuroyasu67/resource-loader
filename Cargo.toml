@@ -24,7 +24,7 @@ google-cloud-secretmanager-v1 = "2"
 google-cloud-storage = "1.7"
 # 自分で管理するクレートであり、crates.ioに公開していないため、Gitのリポジトリから取得する。
 # 検査していないコミットを取り込まないように、ブランチではなくコミットのハッシュで指定する。
-resource-locator = { git = "https://github.com/kuroyasu67/resource-locator", rev = "dbeaf967639735b303d35ccc2ef5fb04ddd996e3" }
+resource-locator = { git = "https://github.com/kuroyasu67/resource-locator", rev = "a8477dbe377d444245ee631f6abaa68547a88e4d" }
 secrecy          = "0.10"
 thiserror        = "2"
 # ローカルファイルを非同期に読み込むため、fsのみを有効にする。
